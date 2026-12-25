@@ -1,0 +1,58 @@
+import type { BrowseCategory } from '../types/category.types';
+
+export const DEFAULT_BROWSE_CATEGORIES: BrowseCategory[] = [
+  {
+    id: 1,
+    title: 'High Value in KDMC',
+    subtitle: '42 listings',
+    icon: 'building',
+    linkUrl: '/properties?location=KDMC',
+    displayOrder: 0,
+    isActive: true,
+  },
+  {
+    id: 2,
+    title: 'Best in Thane',
+    subtitle: '68 listings',
+    icon: 'sparkles',
+    linkUrl: '/properties?location=Thane',
+    displayOrder: 1,
+    isActive: true,
+  },
+  {
+    id: 3,
+    title: 'Best Investment',
+    subtitle: '35 listings',
+    icon: 'trending',
+    linkUrl: '/properties?featured=true',
+    displayOrder: 2,
+    isActive: true,
+  },
+  {
+    id: 4,
+    title: 'Mumbai Properties',
+    subtitle: '124 listings',
+    icon: 'waves',
+    linkUrl: '/properties?location=Mumbai',
+    displayOrder: 3,
+    isActive: true,
+  },
+  {
+    id: 5,
+    title: 'Similar Properties',
+    subtitle: 'Based on search',
+    icon: 'search',
+    linkUrl: '/properties?sort=newest',
+    displayOrder: 4,
+    isActive: true,
+  },
+  {
+    id: 6,
+    title: 'Recent Searches',
+    subtitle: 'Last 5 viewed',
+    icon: 'clock',
+    linkUrl: '/properties',
+    displayOrder: 5,
+    isActive: true,
+  },
+];

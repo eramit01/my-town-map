@@ -1,0 +1,24 @@
+-- Migration 004: Create agents table
+
+CREATE TABLE IF NOT EXISTS agents (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NULL,
+  slug VARCHAR(160) NOT NULL UNIQUE,
+  name VARCHAR(120) NOT NULL,
+  title VARCHAR(120) NOT NULL DEFAULT 'Real Estate Advisor',
+  bio TEXT NULL,
+  license_number VARCHAR(80) NULL,
+  experience_years TINYINT UNSIGNED NOT NULL DEFAULT 3,
+  languages_json JSON NULL,
+  specialties_json JSON NULL,
+  phone VARCHAR(30) NOT NULL,
+  whatsapp VARCHAR(30) NOT NULL,
+  email VARCHAR(180) NOT NULL UNIQUE,
+  photo_url VARCHAR(500) NULL,
+  is_featured TINYINT(1) NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_agents_active (is_active, is_featured),
+  CONSTRAINT fk_agents_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
